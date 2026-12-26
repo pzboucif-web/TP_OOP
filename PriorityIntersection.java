@@ -1,8 +1,8 @@
 public class PriorityIntersection extends Intersection {
      private Road mainRoad;
 
-    public PriorityIntersection(String code) {
-        super(code);
+    public PriorityIntersection(String code, String name) {
+        super(code, name);
     }
     
     public void setMainRoad(Road road) {
