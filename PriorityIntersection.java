@@ -5,7 +5,6 @@ public class PriorityIntersection extends Intersection {
         super(code,name);
         this.mainRoad = null;
 }
-
     
     public void setMainRoad(Road road) {
         if (!getIncomingRoads().contains(road)) {
