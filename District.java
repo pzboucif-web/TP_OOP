@@ -12,6 +12,7 @@ public class District {
         roads = new ArrayList<Road>();
         intersections = new ArrayList<Intersection>();
     }
+<<<<<<< HEAD
 
     public List<Road> getRoads() {
         return new ArrayList<Road>(roads);
@@ -31,6 +32,18 @@ public class District {
         }
 
         intersections.add(intersection);
+=======
+    
+    public List<Road> getListRoads(){
+        return roads;
+    }
+    
+    public List<Intersection> getListIntersections(){
+        return intersections;
+    }
+    
+    public void addIntersection(Intersection intersection) {
+>>>>>>> 4eed2fe4e386a297c65f7aa5661ac6b02cae1b45
     }
 
     public void addRoad(Road road) {
@@ -73,6 +86,7 @@ public class District {
     }
 
     public void validateNetwork() throws InvalidPlacementException {
+<<<<<<< HEAD
         
          for (Road road : roads) {
             if (road.getLengthMeters() <= 0 || road.getSpeedLimitKmh() <= 0) {
@@ -100,6 +114,9 @@ public class District {
                 throw new InvalidPlacementException("No officer at " + intersection.getCode());
             }
         }
+=======
+    
+>>>>>>> 4eed2fe4e386a297c65f7aa5661ac6b02cae1b45
     }
       
 }
