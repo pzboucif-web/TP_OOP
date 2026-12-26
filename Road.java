@@ -4,7 +4,19 @@ public abstract class Road {
     private Intersection end;
     private double lengthMeters;
     private double speedLimitKmh;
-
+    
+    public double getLengthMeters() {
+        return lengthMeters;
+    }
+    
+    public Intersection getStart(){
+        return this.start;
+    }
+    
+    public Intersection getEnd(){
+        return this.end;
+    }
+    
     public boolean isValidPosition(double positionMeters) {
         return false;
     }

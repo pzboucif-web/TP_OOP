@@ -7,8 +7,7 @@ public class Placement {
         throws InvalidPlacementException {
     }
 
-    public void validate(District district)
-        throws InvalidPlacementException {
+    public void validate(District district) throws InvalidPlacementException {
     }
 
     public List<EnforcementUnit> getUnitsOnRoad(Road road) {

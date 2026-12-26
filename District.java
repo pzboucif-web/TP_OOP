@@ -10,7 +10,15 @@ public class District {
         roads = new ArrayList<Road>();
         intersections = new ArrayList<Intersection>();
     }
-
+    
+    public List<Road> getListRoads(){
+        return roads;
+    }
+    
+    public List<Intersection> getListIntersections(){
+        return intersections;
+    }
+    
     public void addIntersection(Intersection intersection) {
     }
 
@@ -26,5 +34,6 @@ public class District {
     }
 
     public void validateNetwork() throws InvalidPlacementException {
+    
     }
 }
