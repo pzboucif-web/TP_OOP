@@ -25,23 +25,34 @@ public abstract class Road {
 
     public double getSpeedLimitKmh() {
         return speedLimitKmh;
-    }
+}
 
     public Intersection getStart(){
         return start;
-    }
+}
     
     public Intersection getEnd(){
         return end;
-    }
+}
 
     public boolean isValidPosition(double positionMeters) {
         return positionMeters >= 0 && positionMeters <= lengthMeters;
-    }
+}
 
     public double getLegalSpeed(Vehicle vehicle) {
-        return 0.0;
+        double speedLimit = getSpeedLimitKmh();
+
+    if (vehicle instanceof HeavyVehicle) {
+        return 0.80 * speedLimit;
     }
+
+    if (vehicle instanceof EmergencyVehicle) {
+        return 1.30 * speedLimit;
+    }
+
+    return speedLimit;
+    
+}
 
     public abstract boolean isAllowed(Vehicle vehicle);
 
