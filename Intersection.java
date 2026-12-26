@@ -98,7 +98,6 @@ public abstract class Intersection {
         
         removeNextVehicle(from);
         from.removeVehicle(vehicle);
-        vehicle.setQueueArrivalSecond(-1);
         vehicle.enterRoad(vehicle.getNextRoad());
     }
 

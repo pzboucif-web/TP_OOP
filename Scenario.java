@@ -7,10 +7,9 @@ public class Scenario {
     }
 
     public List<Vehicle> getVehicles() {
-        return null;
+        return vehicles;
     }
 
-    public void validate(District district)
-        throws InvalidItineraryException, InvalidSpeedException {
+    public void validate(District district) throws InvalidItineraryException, InvalidSpeedException {
     }
 }
