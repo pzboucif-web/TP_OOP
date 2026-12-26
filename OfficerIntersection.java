@@ -1,17 +1,27 @@
 public class OfficerIntersection extends Intersection {
      private TrafficOfficer trafficOfficer;
 
+    public OfficerIntersection(String code, String name, TrafficOfficer trafficOfficer) {
+        super(code, name);
+        this.trafficOfficer = trafficOfficer;
+    }
+    
     public Vehicle selectNextVehicle(int second) {
-        return null;
+        
+        trafficOfficer.authorizeNextVehicle(this, second);
+        
+         return findNextAllowed(second);
     }
 
-    public boolean canCross(
-        Vehicle vehicle, Road incomingRoad, int second
-    ) {
-        return false;
+    public boolean canCross(Vehicle vehicle, Road incomingRoad, int second) {
+        return trafficOfficer.isAuthorized(vehicle);
     }
 
     public TrafficOfficer getTrafficOfficer() {
-        return null;
+        return trafficOfficer;
+    }
+    
+    public String toString() {
+        return "traffic officer " + trafficOfficer.getName() + " (badge " + trafficOfficer.getBadgeNumber() + ")";
     }
 }
