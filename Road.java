@@ -17,6 +17,10 @@ public abstract class Road {
         return this.end;
     }
     
+    public double getSpeedLimitKmh(){
+     return speedLimitKmh;   
+    }
+    
     public boolean isValidPosition(double positionMeters) {
         return false;
     }
