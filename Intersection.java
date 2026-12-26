@@ -51,7 +51,6 @@ public abstract class Intersection {
     }
 
     public void addVehicleToQueue(Vehicle vehicle, Road road, int second) {
-        vehicle.setQueueArrivalSecond(second);
         Queue<Vehicle> queue = waitingQueues.get(road);
         
         if (!(vehicle instanceof EmergencyVehicle)) {

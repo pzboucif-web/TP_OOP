@@ -92,8 +92,8 @@ public abstract class Vehicle {
     double distance = speed * 1000 / 3600;
     double newPosition = positionMeters + distance;
     if (newPosition>= currentRoad.getLengthMeters()){
-        currentRoad.getEnd().addVehicleToQueue(this, currentRoad, second);
         queueArrivalSecond= second;
+        currentRoad.getEnd().addVehicleToQueue(this, currentRoad, second);
         positionMeters = currentRoad.getLengthMeters();
     }
     else{

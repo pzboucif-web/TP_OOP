@@ -41,9 +41,6 @@ public class District {
     public List<Intersection> getListIntersections(){
         return intersections;
     }
-    
-    public void addIntersection(Intersection intersection) {
-    }
 
     public void addRoad(Road road) {
         
