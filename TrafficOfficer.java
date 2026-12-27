@@ -7,22 +7,26 @@ public class TrafficOfficer extends PoliceOfficer {
     }
     
  public Vehicle authorizeNextVehicle(OfficerIntersection intersection, int second) {
+        
         if (second == authorizationSecond) {
             return authorizedVehicle;
         }
+        
         authorizationSecond = second;
         authorizedVehicle = null;
+        
         for (Road road : intersection.getIncomingRoads()) {
             Vehicle head = intersection.getNextVehicle(road);
+            
             if (head == null || head instanceof EmergencyVehicle) {
-                continue; // emergency vehicles cross without authorisation
+                continue;     // emergency vehicles cross without authorisation
             }
-            // strict "<": on a tie, the road examined first is kept
-            if (authorizedVehicle == null
-                    || head.getQueueArrivalSecond() < authorizedVehicle.getQueueArrivalSecond()) {
+            
+            if (authorizedVehicle == null || head.getQueueArrivalSecond() < authorizedVehicle.getQueueArrivalSecond()) {
                 authorizedVehicle = head;
-            }
+            }   // on a tie the road examined first is kept
         }
+        
         return authorizedVehicle;
     }
 
