@@ -4,7 +4,7 @@ public class Offence {
     private Road road;
     private OffenceType type;
     private EnforcementUnit detectionSource;
-    private double measuredSpeedKmh;
+    private Double measuredSpeedKmh;
 
     public Offence(int second, Vehicle vehicle, Road road, OffenceType type, EnforcementUnit detectionSource, Double measuredSpeedKmh) {
     this.second = second;
@@ -16,10 +16,28 @@ public class Offence {
 }
 
     public boolean sameIdentity(Offence other) {
-        return false;
+        return other!=null && this.second==other.second && this.vehicle==other.vehicle && this.road==other.road && this.type==other.type;
     }
 
     public String toRegisterLine() {
-        return null;
+        String s= second+" | "+vehicle.getRegistration()+" | "+road.getCode()+" | "+type;
+        
+        if(detectionSource instanceof Radar){
+            Radar  radar=(Radar) detectionSource;
+            s+= " | Radar "+ radar.getRoad().getCode()+" at " +radar.getPositionMeters()+" m";
+        }
+        else if (detectionSource instanceof EnforcementOfficer){
+            EnforcementOfficer officer = (EnforcementOfficer) detectionSource;
+            s+=" | Officer "+officer.getName()+" ("+road.getCode()+" at "+officer.getPositionMeters()+" m)";
+        }
+         else if (detectionSource instanceof RedLightCamera) {
+            s += " | Camera at the end of " + road.getCode();
     }
+    
+            if(type == OffenceType.SPEEDING) {
+        s += " | " + measuredSpeedKmh + " km/h";
+    }
+    
+    return s;
+}
 }
