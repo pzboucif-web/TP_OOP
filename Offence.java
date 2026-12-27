@@ -15,6 +15,14 @@ public class Offence {
     this.measuredSpeedKmh = measuredSpeedKmh;
 }
 
+    public OffenceType getType(){
+        return this.type;
+    }
+    
+    public Vehicle getVehicle(){
+        return this.vehicle;
+    }
+    
     public boolean sameIdentity(Offence other) {
         return other!=null && this.second==other.second && this.vehicle==other.vehicle && this.road==other.road && this.type==other.type;
     }
