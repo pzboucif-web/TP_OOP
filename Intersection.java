@@ -97,8 +97,13 @@ public abstract class Intersection {
         }
         
         removeNextVehicle(from); 
-        vehicle.enterRoad(vehicle.getNextRoad());
+        Road nextRoad = vehicle.getNextRoad();
 
+        if (nextRoad == null) {
+        vehicle.finishItinerary();
+        } else {
+        vehicle.enterRoad(nextRoad);
+        }
     }
 
     public abstract boolean canCross(Vehicle vehicle, Road incomingRoad, int second);

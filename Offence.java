@@ -15,6 +15,18 @@ public class Offence {
     this.measuredSpeedKmh = measuredSpeedKmh;
 }
 
+    public int getSecond() {
+    return second;
+    }
+
+    public Road getRoad() {
+    return road;
+    }
+
+    public Double getMeasuredSpeedKmh() {
+    return measuredSpeedKmh;
+    }
+
     public OffenceType getType(){
         return this.type;
     }
@@ -24,7 +36,7 @@ public class Offence {
     }
     
     public boolean sameIdentity(Offence other) {
-        return other!=null && this.second==other.second && this.vehicle==other.vehicle && this.road==other.road && this.type==other.type;
+        return other!=null && this.vehicle==other.vehicle && this.road==other.road && this.type==other.type;
     }
 
     public String toRegisterLine() {
@@ -47,5 +59,10 @@ public class Offence {
     }
     
     return s;
+}
+
+public String toShortLine() {
+    return vehicle.getRegistration() + " | "
+        + road.getCode() + " | " + type;
 }
 }

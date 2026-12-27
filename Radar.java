@@ -37,7 +37,7 @@ public class Radar implements EnforcementUnit {
 
         if (previousPosition < positionMeters && currentPosition >= positionMeters) {
             
-        double measuredSpeed = vehicle.getUsualSpeedKmh();
+        double measuredSpeed = vehicle.getEffectiveSpeedKmh();
         double legalSpeed = vehicle.getLegalSpeed(road);
         
         if (measuredSpeed>legalSpeed+toleranceKmh){

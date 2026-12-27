@@ -18,6 +18,12 @@ public class TrafficLight {
         return color;
     }
 
+    public void addControlledRoad(Road road) {
+    if (road != null && !controlledRoads.contains(road)) {
+        controlledRoads.add(road);
+    }
+}
+
     public boolean controls(Road road) {
         return controlledRoads.contains(road);
     }

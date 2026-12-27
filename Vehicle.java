@@ -10,6 +10,7 @@ public abstract class Vehicle {
     private double positionMeters;
     private int queueArrivalSecond;
     private boolean runsRedLights;
+    private boolean itineraryFinished;
     
     public Vehicle(String registration,double maxSpeedKmh,double usualSpeedKmh,List<Road> itinerary,boolean runsRedLights){
         this.registration = registration;
@@ -21,8 +22,10 @@ public abstract class Vehicle {
         this.positionMeters = 0;
         this.queueArrivalSecond = -1;
         this.runsRedLights = runsRedLights;
+        this.itineraryFinished = false;
         
     }
+    
     public String getRegistration() {
     return registration;
 }
@@ -67,9 +70,11 @@ public abstract class Vehicle {
     public abstract double getLegalSpeed(Road road);
 
     public boolean hasNextRoad() {
-        if(currentRoad == null) return !itinerary.isEmpty();
-        if(itineraryIndex+1 < itinerary.size())return true;
-        else return false;
+    if (itineraryFinished) return false;
+
+    if (currentRoad == null) return !itinerary.isEmpty();
+
+    return itineraryIndex + 1 < itinerary.size();
 }
 
     public Road getNextRoad() {
@@ -80,6 +85,17 @@ public abstract class Vehicle {
             return itinerary.get(0);
         }
         return itinerary.get(itineraryIndex +1);
+}
+
+    public void finishItinerary() {
+    currentRoad = null;
+    positionMeters = 0;
+    queueArrivalSecond = -1;
+    itineraryFinished = true;
+}
+
+public boolean hasFinishedItinerary() {
+    return itineraryFinished;
 }
 
     public void moveOneSecond(int second) {
@@ -124,16 +140,13 @@ public abstract class Vehicle {
 
     public void validateItinerary(District district) throws InvalidItineraryException {
     if(itinerary.isEmpty())  throw new InvalidItineraryException("Empty itinerary");
+    
     for (int i=0;i<itinerary.size();i++){
         if (!district.getListRoads().contains(itinerary.get(i))) {
      throw new InvalidItineraryException("Road does not belong to district");
      }
-     if (!itinerary.get(i).isAllowed(this)) {
-            throw new InvalidItineraryException(
-                "Vehicle not allowed on this road"
-            );
-        }
     }
+    
     for (int i = 0; i < itinerary.size() - 1; i++) {
      if(itinerary.get(i).getEnd() != itinerary.get(i+1).getStart()) throw new InvalidItineraryException("Invalide itinerary");
     }
