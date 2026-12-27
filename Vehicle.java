@@ -10,6 +10,7 @@ public abstract class Vehicle {
     private double positionMeters;
     private int queueArrivalSecond;
     private boolean runsRedLights;
+    
     public Vehicle(String registration,double maxSpeedKmh,double usualSpeedKmh,List<Road> itinerary,boolean runsRedLights){
         this.registration = registration;
         this.maxSpeedKmh = maxSpeedKmh;

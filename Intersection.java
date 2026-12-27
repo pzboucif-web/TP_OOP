@@ -66,7 +66,7 @@ public abstract class Intersection {
             }
         }
         
-        reordered.add(vehicle); // 2) the new emergency vehicle
+        reordered.add(vehicle);                  // 2) the new emergency vehicle
         
         for (Vehicle waiting : queue) {          // 3) everybody else, same order
             if (!(waiting instanceof EmergencyVehicle)) {
@@ -91,13 +91,14 @@ public abstract class Intersection {
 
     public void cross(Vehicle vehicle, int second) {
         Road from = vehicle.getCurrentRoad();
+        Intersection intersec = from.getEnd();    
         
         if (getNextVehicle(from) != vehicle) {
             throw new IllegalStateException(vehicle.getRegistration() + " is not at the head of its queue");
         }
         
         removeNextVehicle(from);
-        from.removeVehicle(vehicle);
+        from.vehicles.remove(vehicle);
         vehicle.enterRoad(vehicle.getNextRoad());
     }
 
