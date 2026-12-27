@@ -22,6 +22,15 @@ public class PriorityIntersection extends Intersection {
     }
 
     public boolean canCross( Vehicle vehicle, Road incomingRoad, int second) {
+        
+        if (vehicle == null || vehicle != getNextVehicle(incomingRoad)) {
+            return false;    // only the head of a queue may cross
+        }
+        
+        if (vehicle instanceof EmergencyVehicle) {
+            return true;
+        }
+        
         return mainRoad == null || incomingRoad == mainRoad || getNextVehicle(mainRoad) == null;
     }
     

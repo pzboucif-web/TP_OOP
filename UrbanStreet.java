@@ -4,7 +4,7 @@ public class UrbanStreet extends Road {
 
     public UrbanStreet(String code, Intersection start, Intersection end, double lengthMeters, double speedLimitKmh) {
         super(code, start, end, lengthMeters, speedLimitKmh);
-        this.closedToHeavyVehicles = false;
+        this.closedToHeavyVehicles = closedToHeavyVehicles;
     }
     
      public void closeToHeavyVehicles() {

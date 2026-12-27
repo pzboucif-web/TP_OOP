@@ -7,9 +7,11 @@ public class MotorwaySection extends Road {
     }
     
     public boolean isAllowed(Vehicle vehicle) {
+        
         if (vehicle instanceof EmergencyVehicle) {
-            return true; // an emergency vehicle has no restrictions
+            return true; 
         }
+        
         return vehicle.getMaxSpeedKmh() >= minimumSpeedKmh && getLegalSpeed(vehicle) >= minimumSpeedKmh;
     }
     

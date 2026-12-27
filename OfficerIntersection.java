@@ -6,19 +6,24 @@ public class OfficerIntersection extends Intersection {
         this.trafficOfficer = trafficOfficer;
     }
     
+    public TrafficOfficer getTrafficOfficer() {
+        return trafficOfficer;
+    }
+    
     public Vehicle selectNextVehicle(int second) {
         
         trafficOfficer.authorizeNextVehicle(this, second);
+        return findNextAllowed(second);
         
-         return findNextAllowed(second);
     }
 
     public boolean canCross(Vehicle vehicle, Road incomingRoad, int second) {
-        return trafficOfficer.isAuthorized(vehicle);
-    }
-
-    public TrafficOfficer getTrafficOfficer() {
-        return trafficOfficer;
+        
+        if (vehicle == null || vehicle != getNextVehicle(incomingRoad)) {
+            return false;
+        }
+        
+        return vehicle instanceof EmergencyVehicle || trafficOfficer.isAuthorized(vehicle);
     }
     
     public String toString() {

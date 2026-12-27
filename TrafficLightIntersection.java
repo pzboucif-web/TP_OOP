@@ -45,13 +45,13 @@ public class TrafficLightIntersection extends Intersection {
             other = firstLight;
         }
         
-        int elapsed = second - phaseStartSecond;
+        int passed = second - phaseStartSecond;
         
-        if (elapsed >= GREEN_SECONDS + ORANGE_SECONDS) {
+        if (passed >= GREEN_SECONDS + ORANGE_SECONDS) {
             active.setColor(LightColor.RED);
             other.setColor(LightColor.GREEN);
             phaseStartSecond = second;
-        } else if (elapsed >= GREEN_SECONDS) {
+        } else if (passed >= GREEN_SECONDS) {
             active.setColor(LightColor.ORANGE);
         } 
     }
