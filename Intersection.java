@@ -96,8 +96,7 @@ public abstract class Intersection {
             throw new IllegalStateException(vehicle.getRegistration() + " is not at the head of its queue");
         }
         
-        removeNextVehicle(from);
-        vehicle.setQueueArrivalSecond(-1); 
+        removeNextVehicle(from); 
         vehicle.enterRoad(vehicle.getNextRoad());
 
     }
