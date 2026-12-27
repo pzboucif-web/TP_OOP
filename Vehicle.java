@@ -55,6 +55,10 @@ public abstract class Vehicle {
     return queueArrivalSecond;
 }
 
+    public void setQueueArrivalSecond(int second) { 
+     queueArrivalSecond = second;
+}
+
     public boolean runsRedLights() {
     return runsRedLights;
 }

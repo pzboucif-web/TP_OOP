@@ -89,17 +89,17 @@ public abstract class Intersection {
 
     public abstract Vehicle selectNextVehicle(int second);
 
-    public void cross(Vehicle vehicle, int second) {
-        Road from = vehicle.getCurrentRoad();
-        Intersection intersec = from.getEnd();    
+    public void cross(Vehicle vehicle, int second) throws InvalidItineraryException {
+        Road from = vehicle.getCurrentRoad();    
         
         if (getNextVehicle(from) != vehicle) {
             throw new IllegalStateException(vehicle.getRegistration() + " is not at the head of its queue");
         }
         
         removeNextVehicle(from);
-        from.vehicles.remove(vehicle);
+        vehicle.setQueueArrivalSecond(-1); 
         vehicle.enterRoad(vehicle.getNextRoad());
+
     }
 
     public abstract boolean canCross(Vehicle vehicle, Road incomingRoad, int second);
