@@ -15,11 +15,14 @@ public class Simulation {
         this.placement = placement;
         register = new OffenceRegister();
         committedOffences = new ArrayList<Offence>();
-        currentSecond = 0;
+        currentSecond = 1;
     }
 
     public void checkRoadOffences(Vehicle vehicle, Road road) {
-
+     if (vehicle instanceof EmergencyVehicle) {
+        return;
+    }
+    
     if (vehicle.getEffectiveSpeedKmh() > vehicle.getLegalSpeed(road)) {
 
         Offence speeding = new Offence(currentSecond,vehicle,road,OffenceType.SPEEDING,null,vehicle.getEffectiveSpeedKmh());
@@ -207,15 +210,21 @@ public void checkRedLightOffence(Vehicle vehicle, Intersection intersection) {
         System.out.println(offence.toRegisterLine());
     }
 
-    System.out.println("\n=== OFFENCES PER TYPE ===");
+    System.out.println("=== OFFENCES PER TYPE ===");
     System.out.println("SPEEDING: "+ register.countByType(OffenceType.SPEEDING)+" | "+"RED_LIGHT: "+ register.countByType(OffenceType.RED_LIGHT)+" | "+ "PROHIBITED_ROAD: "+ register.countByType(OffenceType.PROHIBITED_ROAD));
 
-    System.out.println("\n=== COMMITTED OFFENCES NOT REPORTED ===");
-    for (Offence offence : getUnreportedOffences()) {
-        System.out.println(offence.toShortLine());
+    System.out.println("=== COMMITTED OFFENCES NOT REPORTED ===");
+    List<Offence> unreported = getUnreportedOffences();
+
+    for (Vehicle vehicle : scenario.getVehicles()) {
+        for (Offence offence : unreported) {
+            if (offence.getVehicle() == vehicle) {
+                System.out.println(offence.toShortLine());
+            }
+        }
     }
 
-    System.out.println("\n=== DETECTION RATE ===");
+    System.out.println("=== DETECTION RATE ===");
     int reported = getReportedOffences().size();
     int committed = getCommittedOffences().size();
 

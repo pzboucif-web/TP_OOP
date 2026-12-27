@@ -32,11 +32,7 @@ public class RedLightCamera implements EnforcementUnit {
 
         double currentPosition = vehicle.getPositionMeters();
 
-        double distancePerSecond = vehicle.getEffectiveSpeedKmh() * 1000 / 3600;
-
-        double previousPosition = currentPosition - distancePerSecond;
-
-        if (previousPosition < positionMeters && currentPosition >= positionMeters) {
+        if (vehicle.getQueueArrivalSecond() != -1 && vehicle.getQueueArrivalSecond() < second && currentPosition >= positionMeters) {
 
             if (road.getEnd() instanceof TrafficLightIntersection) {
 

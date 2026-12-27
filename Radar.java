@@ -26,6 +26,9 @@ public class Radar implements EnforcementUnit {
     public List<Offence> detect(Vehicle vehicle, int second) {
         
         List<Offence> offences = new ArrayList<Offence>();
+        if (vehicle instanceof EmergencyVehicle) {
+    return offences;
+    }
         
         if (vehicle.getCurrentRoad() != road) {
             return offences;

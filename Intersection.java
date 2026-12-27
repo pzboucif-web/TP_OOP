@@ -120,7 +120,7 @@ public abstract class Intersection {
             nextRoadIndex++;
             Vehicle head = getNextVehicle(road);
             
-            if (head != null && (head instanceof EmergencyVehicle || canCross(head, road, second))) {
+            if (head != null && head.getQueueArrivalSecond() < second && (head instanceof EmergencyVehicle || canCross(head, road, second))) {
                 return head;
             }
         }
