@@ -26,7 +26,8 @@ public class District {
         return name;
     }
     
-    public void addIntersection(Intersection intersection) {     
+    public void addIntersection(Intersection intersection) {
+        
         if (getIntersection(intersection.getCode()) != null) {
             throw new IllegalArgumentException( "Duplicate intersection " + intersection.getCode());
         }

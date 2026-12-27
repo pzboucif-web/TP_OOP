@@ -6,7 +6,7 @@ public class TrafficLight {
     private LightColor color;
     
     public TrafficLight(LightColor color) {
-        controlledRoads = new ArrayList<Road>();
+        controlledRoads = new ArrayList<>();
         this.color = color;
     }
     
@@ -24,9 +24,11 @@ public class TrafficLight {
     
      public String toString() {
         StringBuilder text = new StringBuilder(color.toString()).append(" for roads:");
+        
         for (Road road : controlledRoads) {
             text.append(' ').append(road.getCode());
         }
+        
         return text.toString();
     }
 }
