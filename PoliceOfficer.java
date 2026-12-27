@@ -2,7 +2,7 @@ public abstract class PoliceOfficer {
     private String name;
     private String badgeNumber;
 
-    protected PoliceOfficer(String name, String badgeNumber) {
+    public PoliceOfficer(String name, String badgeNumber) {
         this.name = name;
         this.badgeNumber = badgeNumber;
     }

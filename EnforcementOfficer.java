@@ -11,11 +11,11 @@ public class EnforcementOfficer extends PoliceOfficer implements EnforcementUnit
     }
 
     public Road getRoad() {
-        return null;
+        return road;
     }
 
     public double getPositionMeters() {
-        return 0;
+        return positionMeters;
     }
 
     public List<Offence> detect(Vehicle vehicle, int second) {
